@@ -1,0 +1,40 @@
+@model TaskManagementSystem.Models.TaskDetails
+
+@{
+    ViewData["Title"] = "Search Task";
+}
+
+<h2>Search Task</h2>
+
+<form asp-action="SearchTask" method="post" class="mb-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label for="title" class="form-label">Task Title</label>
+        <input type="text" id="title" name="title" value="@ViewBag.SearchTitle" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>
+
+@if (ViewBag.NotFoundMessage is string notFoundMessage)
+{
+    <div class="alert alert-warning">@notFoundMessage</div>
+}
+
+@if (Model is not null)
+{
+    <div class="card">
+        <div class="card-header">Task Details</div>
+        <div class="card-body">
+            <p><strong>Title:</strong> @Model.Title</p>
+            <p><strong>Description:</strong> @Model.Description</p>
+            <p><strong>Due Date:</strong> @Model.DueDate.ToShortDateString()</p>
+            <p><strong>Status:</strong> @Model.Status</p>
+            <p><strong>Assigned User:</strong> @Model.AssignedUsername (@Model.AssignedUserId)</p>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
